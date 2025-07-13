@@ -13,7 +13,7 @@ def get_cleaned_tweets(limit: int = 10):
 #  API 2: POST /analyze-sentiment 
 @app.post("/analyze-sentiment")
 def analyze_cleaned_tweets():
-    tweets = list(tweets_collection.find({}, {"_id": 0, "cleaned": 1}))
+    tweets = list(tweets_collection.find({}, {"_id": 0, "cleaned": 1}).limit(10))
     analyzed = []
 
     for tweet in tweets:
